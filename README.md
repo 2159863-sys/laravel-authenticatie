@@ -11,10 +11,26 @@ A Laravel web application with user registration, login and logout, built week b
 - Form validation with error messages
 - Styled login and register pages with Tailwind CSS
 
+## REST API (Laravel Sanctum)
+
+A token-based API for products. Register or log in to get a token and send it as `Authorization: Bearer <token>`, together with `Accept: application/json`.
+
+| Method | URL | Token | Body |
+|--------|-----|-------|------|
+| POST | `/api/register` | no | `name`, `email`, `password`, `c_password` |
+| POST | `/api/login` | no | `email`, `password` |
+| POST | `/api/logout` | yes | - |
+| GET | `/api/products` | yes | - |
+| POST | `/api/products` | yes | `name`, `detail` |
+| GET | `/api/products/{id}` | yes | - |
+| PUT | `/api/products/{id}` | yes | `name`, `detail` |
+| DELETE | `/api/products/{id}` | yes | - |
+
 ## Built with
 
 - PHP 8.2
 - Laravel 12
+- Laravel Sanctum 4
 - Blade templates
 - Tailwind CSS 4
 - Vite
@@ -40,6 +56,8 @@ Then open http://localhost:8000 and register an account.
 | Path | What it contains |
 |------|------------------|
 | `routes/web.php` | Auth routes and ninja routes |
+| `routes/api.php` | API routes for auth and products |
+| `app/Http/Controllers/API` | API controllers |
 | `app/Http/Controllers/AuthController.php` | Register, login and logout |
 | `app/Http/Controllers/NinjaController.php` | List, show, create and delete ninjas |
 | `app/Models` | `User`, `Ninja` and `Dojo` models |
